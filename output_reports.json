@@ -1,0 +1,101 @@
+[
+  {
+    "file_name": "moonlight-plaza.mp3",
+    "metadata": {
+      "duration_seconds": 854.568,
+      "bitrate": 128004,
+      "sample_rate": 48000,
+      "channels": 1
+    },
+    "silence": {
+      "segments": [
+        {
+          "start": 32.795146,
+          "end": 39.266896,
+          "duration": 6.47175
+        },
+        {
+          "start": 675.150625,
+          "end": 678.018937,
+          "duration": 2.868313
+        },
+        {
+          "start": 803.119896,
+          "end": 805.293625,
+          "duration": 2.173729
+        }
+      ],
+      "total_silence_duration": 11.513792
+    },
+    "volume": {
+      "avg_volume_db": -25.3,
+      "max_volume_db": -2.4,
+      "clipping_detected": false
+    },
+    "issues": [
+      "Long silence detected between 32.795146s\u201339.266896s"
+    ],
+    "silence_ratio": 0.0135,
+    "transcript": "[Transcription Error: Error code: 400 - {'error': {'code': None, 'message': 'Invalid Service /v1/audio/transcriptions. Available Services Include: Completions, Embeddings, Images, Responses, Responses', 'param': None, 'type': 'invalid_request_error'}}]",
+    "ai_insights": {
+      "summary": "Rule-based assessment (API Error): Long silence detected between 32.795146s\u201339.266896s",
+      "health_score": 80,
+      "fix_command": "ffmpeg -i input.mp3 -af silenceremove=1:0:-50dB output.mp3"
+    }
+  },
+  {
+    "file_name": "bad_audio.mp3",
+    "metadata": {
+      "duration_seconds": 121.212,
+      "bitrate": 47194,
+      "sample_rate": 16000,
+      "channels": 1
+    },
+    "silence": {
+      "segments": [
+        {
+          "start": 32.389688,
+          "end": 39.42775,
+          "duration": 7.038063
+        },
+        {
+          "start": 39.454813,
+          "end": 43.195312,
+          "duration": 3.7405
+        },
+        {
+          "start": 44.821688,
+          "end": 46.83525,
+          "duration": 2.013562
+        },
+        {
+          "start": 50.975,
+          "end": 53.018563,
+          "duration": 2.043563
+        },
+        {
+          "start": 54.280188,
+          "end": 57.86625,
+          "duration": 3.586063
+        }
+      ],
+      "total_silence_duration": 18.421751
+    },
+    "volume": {
+      "avg_volume_db": -16.6,
+      "max_volume_db": -0.4,
+      "clipping_detected": false
+    },
+    "issues": [
+      "High silence ratio detected: 15.20%",
+      "Long silence detected between 32.389688s\u201339.42775s"
+    ],
+    "silence_ratio": 0.152,
+    "transcript": "[Transcription Error: Error code: 400 - {'error': {'code': None, 'message': 'Invalid Service /v1/audio/transcriptions. Available Services Include: Completions, Embeddings, Images, Responses, Responses', 'param': None, 'type': 'invalid_request_error'}}]",
+    "ai_insights": {
+      "summary": "Rule-based assessment (API Error): High silence ratio detected: 15.20%, Long silence detected between 32.389688s\u201339.42775s",
+      "health_score": 60,
+      "fix_command": "ffmpeg -i input.mp3 -af silenceremove=1:0:-50dB output.mp3"
+    }
+  }
+]
